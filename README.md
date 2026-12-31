@@ -1,80 +1,50 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
-
-# Getting Started
-
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
-
-## Step 1: Start the Metro Server
-
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
-
-To start Metro, run the following command from the _root_ of your React Native project:
-
-```bash
-# using npm
-npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Start your Application
-
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
-
-### For Android
-
-```bash
-# using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### For iOS
-
-```bash
-# using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
-
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
-
-## Step 3: Modifying your App
-
-Now that you have successfully run the app, let's modify it.
-
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
-
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
 # Exponenia
+
+A small swipe puzzle game for phones, built with React Native.
+
+**Status:** dormant prototype. Last changed in August 2024 ("stable version, still need a better algorithm").
+Nothing is hosted or published; you run it from source on an Android emulator/phone or the iOS simulator.
+
+## How the game works
+
+- The board is a square grid (4x4 at the start) with your tile (blue), a target cell (green) and some blocks (dark).
+- Swipe up, down, left or right: your tile slides in that direction until it hits a block or the edge.
+- Your tile shows a number that starts at 1 and doubles with every swipe.
+- Reach the target to finish the level. You score `2048 - (your number)`, so fewer swipes score more.
+- Every 10th level the grid grows by one row and one column.
+- Blocks are placed around the target with one side left open. The level generator does not check that the
+  target is always reachable by sliding moves; that is the "better algorithm" the last commit mentions.
+
+## Code layout
+
+| Path | What it is |
+| --- | --- |
+| `index.js` | Registers the app; loads `App.js` |
+| `App.js` | The game screen: state, swipe handling, scoring and levels |
+| `src/utils/gameLogic.js` | Grid creation, block placement, sliding moves |
+| `src/components/Grid.js` | Draws the grid and the player's number |
+| `App.tsx` | Unused React Native template screen (left over from the starter project) |
+| `__tests__/App.test.tsx` | Template render test |
+| `android/`, `ios/` | Native projects (Android package `com.exponenia`) |
+
+## Run it
+
+Requirements: Node 18 or newer, plus the [React Native environment setup](https://reactnative.dev/docs/environment-setup)
+for Android (Android Studio / SDK) or iOS (Xcode, macOS only). React Native 0.74, Yarn 3 (`packageManager` in
+`package.json`), but npm works too.
+
+```sh
+npm install          # or: yarn install
+npm start            # starts Metro, the JavaScript bundler; leave it running
+npm run android      # in a second terminal, with an emulator or phone connected
+npm run ios          # macOS only; run `bundle install && cd ios && bundle exec pod install` first
+```
+
+## Test and lint
+
+```sh
+npm test     # Jest: renders the app once
+npm run lint
+```
+
+No configuration, accounts or API keys are needed.
